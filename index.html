@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Online Shopping</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #222;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #1e3a8a, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            background: white;
+            color: #1e40af;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        .product {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+
+        .product-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .product h3 {
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #2563eb;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .product button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            background: #1e40af;
+        }
+
+        #cart-message {
+            text-align: center;
+            margin: 25px 0;
+            font-weight: bold;
+            color: #166534;
+        }
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 550px) {
+            header {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>TechStore</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+            <a href="#products">Cart (<span id="cart">0</span>)</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Welcome to TechStore</h1>
+
+        <p>
+            Discover the latest gadgets and technology
+            at affordable prices.
+        </p>
+
+        <button onclick="scrollToProducts()">
+            Shop Now
+        </button>
+    </section>
+
+    <main>
+
+        <section id="products">
+
+            <h2 class="section-title">
+                Our Popular Products
+            </h2>
+
+            <div class="products">
+
+                <div class="product">
+                    <div class="product-icon">💻</div>
+                    <h3>Laptop</h3>
+                    <p>Powerful laptop for work and study.</p>
+                    <div class="price">$799</div>
+                    <button onclick="addToCart('Laptop')">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product">
+                    <div class="product-icon">📱</div>
+                    <h3>Smartphone</h3>
+                    <p>Modern smartphone with great features.</p>
+                    <div class="price">$599</div>
+                    <button onclick="addToCart('Smartphone')">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product">
+                    <div class="product-icon">🎧</div>
+                    <h3>Headphones</h3>
+                    <p>Enjoy music with clear sound quality.</p>
+                    <div class="price">$99</div>
+                    <button onclick="addToCart('Headphones')">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product">
+                    <div class="product-icon">⌚</div>
+                    <h3>Smart Watch</h3>
+                    <p>Track your daily activity and fitness.</p>
+                    <div class="price">$149</div>
+                    <button onclick="addToCart('Smart Watch')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="cart-message"></p>
+
+        </section>
+
+        <section id="contact"
+            style="text-align:center; margin-top:50px;">
+
+            <h2>Contact Us</h2>
+
+            <p style="margin-top:12px;">
+                Email: support@techstore.example
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TechStore. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+
+            document.getElementById("cart").textContent =
+                cartCount;
+
+            document.getElementById("cart-message").textContent =
+                productName + " added to cart successfully!";
+        }
+
+        function scrollToProducts() {
+            document.getElementById("products").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>
